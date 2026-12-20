@@ -1,0 +1,62 @@
+{
+  "1": {
+    "id": 1,
+    "name": "Rithesh",
+    "email": "rithesh@gmail.com",
+    "phone": "9876543210"
+  },
+  "2": {
+    "id": 2,
+    "name": "Rahul",
+    "email": "rahul@gmail.com",
+    "phone": "9876543211"
+  },
+  "3": {
+    "id": 3,
+    "name": "Karthik",
+    "email": "karthik@gmail.com",
+    "phone": "9876543212"
+  },
+  "4": {
+    "id": 4,
+    "name": "Sai",
+    "email": "sai@gmail.com",
+    "phone": "9876543213"
+  },
+  "5": {
+    "id": 5,
+    "name": "Varun",
+    "email": "varun@gmail.com",
+    "phone": "9876543214"
+  },
+  "6": {
+    "id": 6,
+    "name": "Arjun",
+    "email": "arjun@gmail.com",
+    "phone": "9876543215"
+  },
+  "7": {
+    "id": 7,
+    "name": "Manoj",
+    "email": "manoj@gmail.com",
+    "phone": "9876543216"
+  },
+  "8": {
+    "id": 8,
+    "name": "Praveen",
+    "email": "praveen@gmail.com",
+    "phone": "9876543217"
+  },
+  "9": {
+    "id": 9,
+    "name": "Sandeep",
+    "email": "sandeep@gmail.com",
+    "phone": "9876543218"
+  },
+  "10": {
+    "id": 10,
+    "name": "Nikhil",
+    "email": "nikhil@gmail.com",
+    "phone": "9876543219"
+  }
+}

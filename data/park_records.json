@@ -1,0 +1,92 @@
+{
+  "1": {
+    "record_id": 1,
+    "vehicle_id": 101,
+    "slot_id": "P01",
+    "entry_time": "2026-12-20T09:00:00",
+    "exit_time": null,
+    "amount": 0,
+    "status": "active"
+  },
+  "2": {
+    "record_id": 2,
+    "vehicle_id": 102,
+    "slot_id": "P02",
+    "entry_time": "2026-12-20T09:30:00",
+    "exit_time": null,
+    "amount": 0,
+    "status": "active"
+  },
+  "3": {
+    "record_id": 3,
+    "vehicle_id": 103,
+    "slot_id": "P03",
+    "entry_time": "2026-12-20T10:00:00",
+    "exit_time": null,
+    "amount": 0,
+    "status": "active"
+  },
+  "4": {
+    "record_id": 4,
+    "vehicle_id": 104,
+    "slot_id": "P04",
+    "entry_time": "2026-12-20T10:30:00",
+    "exit_time": null,
+    "amount": 0,
+    "status": "active"
+  },
+  "5": {
+    "record_id": 5,
+    "vehicle_id": 105,
+    "slot_id": "P05",
+    "entry_time": "2026-12-20T11:00:00",
+    "exit_time": null,
+    "amount": 0,
+    "status": "active"
+  },
+  "6": {
+    "record_id": 6,
+    "vehicle_id": 106,
+    "slot_id": "P06",
+    "entry_time": "2026-12-19T09:00:00",
+    "exit_time": "2026-12-19T11:00:00",
+    "amount": 100,
+    "status": "completed"
+  },
+  "7": {
+    "record_id": 7,
+    "vehicle_id": 107,
+    "slot_id": "P07",
+    "entry_time": "2026-12-19T10:00:00",
+    "exit_time": "2026-12-19T13:00:00",
+    "amount": 60,
+    "status": "completed"
+  },
+  "8": {
+    "record_id": 8,
+    "vehicle_id": 108,
+    "slot_id": "P08",
+    "entry_time": "2026-12-19T08:00:00",
+    "exit_time": "2026-12-19T12:00:00",
+    "amount": 200,
+    "status": "completed"
+  },
+  "9": {
+    "record_id": 9,
+    "vehicle_id": 109,
+    "slot_id": "P09",
+    "entry_time": "2026-12-18T09:00:00",
+    "exit_time": "2026-12-18T12:00:00",
+    "amount": 150,
+    "status": "completed"
+  },
+  "10": {
+    "record_id": 10,
+    "vehicle_id": 110,
+    "slot_id": "P10",
+    "entry_time": "2026-12-18T10:00:00",
+    "exit_time": "2026-12-18T12:00:00",
+    "amount": 40,
+    "status": "completed"
+  }
+}

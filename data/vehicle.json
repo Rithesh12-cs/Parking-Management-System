@@ -1,0 +1,62 @@
+{
+  "101": {
+    "id": 101,
+    "user_id": 1,
+    "vehicle_number": "TS09AB1234",
+    "vehicle_type": "Car"
+  },
+  "102": {
+    "id": 102,
+    "user_id": 2,
+    "vehicle_number": "TS10CD2345",
+    "vehicle_type": "Bike"
+  },
+  "103": {
+    "id": 103,
+    "user_id": 3,
+    "vehicle_number": "TS11EF3456",
+    "vehicle_type": "Car"
+  },
+  "104": {
+    "id": 104,
+    "user_id": 4,
+    "vehicle_number": "TS12GH4567",
+    "vehicle_type": "Bike"
+  },
+  "105": {
+    "id": 105,
+    "user_id": 5,
+    "vehicle_number": "TS13IJ5678",
+    "vehicle_type": "SUV"
+  },
+  "106": {
+    "id": 106,
+    "user_id": 6,
+    "vehicle_number": "TS14KL6789",
+    "vehicle_type": "Car"
+  },
+  "107": {
+    "id": 107,
+    "user_id": 7,
+    "vehicle_number": "TS15MN7890",
+    "vehicle_type": "Bike"
+  },
+  "108": {
+    "id": 108,
+    "user_id": 8,
+    "vehicle_number": "TS16OP8901",
+    "vehicle_type": "SUV"
+  },
+  "109": {
+    "id": 109,
+    "user_id": 9,
+    "vehicle_number": "TS17QR9012",
+    "vehicle_type": "Car"
+  },
+  "110": {
+    "id": 110,
+    "user_id": 10,
+    "vehicle_number": "TS18ST0123",
+    "vehicle_type": "Bike"
+  }
+}
