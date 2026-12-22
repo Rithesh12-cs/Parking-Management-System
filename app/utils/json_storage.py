@@ -1,17 +1,17 @@
 import json
 from pathlib import Path
 
-def load_parking_Records() -> list:
+def load_parking_Records() -> dict:
     fp1 = Path("data/park_records.json")
     if not fp1.exists():
-        return []
+        return {}
     with open(fp1,'r' ,encoding="utf-8") as f1:
         c1 = f1.read().strip()
-        datapr = json.loads(c1) if c1 else []
-        if not isinstance(datapr, list):
-            return []
+        datapr = json.loads(c1) if c1 else {}
+        if not isinstance(datapr, dict):
+            return {}
         return datapr
-def save_parking_Records(parking_Records : list) ->None:
+def save_parking_Records(parking_Records : dict) ->None:
     fp1 = Path("data/park_records.json")
     fp1.parent.mkdir(parents=True, exist_ok=True)
     with open(fp1, "w", encoding="utf-8") as f1:

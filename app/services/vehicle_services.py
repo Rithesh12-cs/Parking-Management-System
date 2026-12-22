@@ -61,7 +61,7 @@ def update_vehicle(vehicle_id : int ,user : Vehicle_Upate) -> dict :
 
 #Delete - delete
 
-def delete_user(vehicle_id : int ) -> dict :
+def delete_vehicle(vehicle_id : int ) -> dict :
     data = load_vehicles()
     if not isinstance(data , dict):
         return {}
