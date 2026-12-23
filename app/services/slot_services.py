@@ -1,70 +1,78 @@
-from fastapi import HTTPException , status
-from app.schemas.slot_schema import Create_Slot , Update_Slot , Slot_Response
-from app.utils.json_storage import load_slots , save_slots
+from fastapi import HTTPException, status
 
-def get_slot():
-    data = load_slots
-    if not data:
-        return {}
-    return data
-def get_slot_id(id : str):
+from app.schemas.slot_schema import Create_Slot, Update_Slot
+from app.utils.json_storage import load_slots, save_slots
+
+
+def get_slot() -> dict:
+    return load_slots()
+
+
+def get_available_slots() -> dict:
+    return {
+        slot_id: slot
+        for slot_id, slot in load_slots().items()
+        if str(slot.get("status", "")).lower() == "available"
+    }
+
+
+def get_slot_id(slot_id: str) -> dict:
+    slot = load_slots().get(slot_id)
+    if slot is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Slot with ID {slot_id} not found",
+        )
+    return slot
+
+
+def create_slot(slot: Create_Slot) -> dict:
     data = load_slots()
-    for sid , info in data.items():
-        if str(info["id"]) == id:
-            return info
+    slot_id = slot.slot_id
+    if slot_id in data:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=f"Slot with ID {slot_id} already exists",
+        )
 
-    raise HTTPException(
-        status_code=status.HTTP_404_NOT_FOUND , 
-        detail= f"Slot with ID{id} not found"
-    )
-
-def create_slot(slot : Create_Slot) -> dict :
-    data = load_slots()
-    if not isinstance(data , dict):
-        return {}
-    sid = slot.slot_id
-    for item in data:
-        if not isinstance(data , dict):
-            continue
-        if item.get("id") == sid :
-            raise HTTPException(
-                status_code= status.HTTP_409_CONFLICT ,
-                detail= f"Slot with {sid} already exits"
-            )
     created = slot.model_dump(mode="json")
-    data[str(sid)] = created
+    data[slot_id] = created
     save_slots(data)
     return created
 
-def update_slot(sid : int ,slot : Update_Slot) -> dict:
+
+def update_slot(slot_id: str, slot: Update_Slot) -> dict:
     data = load_slots()
-    if not isinstance(data , dict):
-        return {}
-    for idx , item in enumerate(data):
-        if item["id"]==sid :
-            updates = slot.model_dump(mode="json" , exclude_unset=True)
-            updates.pop("id"  , None)
-            updated = {**item , **updates}
-            data[idx] = updated
-            save_slots(data)
-            return updated
+    current = data.get(slot_id)
+    if current is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Slot with ID {slot_id} not found",
+        )
 
-    raise HTTPException(
-        status_code=status.HTTP_404_NOT_FOUND,
-        detail=f"Slot with ID {sid} not found",
-    )
+    updates = slot.model_dump(mode="json", exclude_unset=True, exclude_none=True)
+    new_slot_id = updates.pop("slot_id", slot_id)
+    if new_slot_id != slot_id and new_slot_id in data:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=f"Slot with ID {new_slot_id} already exists",
+        )
 
-def delete_slot(sid : str) -> dict:
+    updated = {**current, **updates, "slot_id": new_slot_id}
+    if new_slot_id != slot_id:
+        del data[slot_id]
+    data[new_slot_id] = updated
+    save_slots(data)
+    return updated
+
+
+def delete_slot(slot_id: str) -> dict:
     data = load_slots()
-    if not isinstance(data , dict):
-        return {}
-    for idx , info in data.items():
-        if str(info["slot_id"]) == sid :
-            deleted = data.pop(idx)
-            save_slots(deleted)
-            return deleted
-
-    raise HTTPException(
-        status_code= status.HTTP_404_NOT_FOUND , 
-        detail= f"Slot with ID {sid} not found"
-    )
+    deleted = data.pop(slot_id, None)
+    if deleted is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Slot with ID {slot_id} not found",
+        )
+    save_slots(data)
+    return deleted

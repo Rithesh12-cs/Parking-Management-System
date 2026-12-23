@@ -1,5 +1,9 @@
-from pydantic import BaseModel, ConfigDict, Field
 from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+SlotType = Literal["Bike", "Car", "SUV"]
+SlotStatus = Literal["available", "occupied", "reserved"]
 
 
 class Create_Slot(BaseModel):
@@ -13,12 +17,18 @@ class Create_Slot(BaseModel):
         description="Slot ID",
         examples=["P04"]
     )
-    slot_type: Literal["Bike", "Car"] = Field(
+    slot_type: SlotType = Field(
         description="Type of Vehicle"
     )
-    status: Literal["Available", "Occupied", "Reserved"] = Field(
+    status: SlotStatus = Field(
         description="Position of Slot"
     )
+
+    @field_validator("status", mode="before")
+    @classmethod
+    def normalize_status(cls, value: str) -> str:
+        return value.lower() if isinstance(value, str) else value
+
 
 class Update_Slot(BaseModel):
     model_config = ConfigDict(
@@ -30,10 +40,15 @@ class Update_Slot(BaseModel):
         min_length=3,
         max_length=6
     )
-    slot_type: Literal["Bike", "Car"] | None = None
-    status: Literal["Available", "Occupied", "Reserved"] | None = None
+    slot_type: SlotType | None = None
+    status: SlotStatus | None = None
+
+    @field_validator("status", mode="before")
+    @classmethod
+    def normalize_status(cls, value: str | None) -> str | None:
+        return value.lower() if isinstance(value, str) else value
 
 class Slot_Response(BaseModel):
     slot_id: str
-    slot_type: Literal["Bike", "Car"]
-    status: Literal["Available", "Occupied", "Reserved"]
+    slot_type: SlotType
+    status: SlotStatus

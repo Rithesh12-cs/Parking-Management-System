@@ -1,0 +1,49 @@
+:root {
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #17243b;
+  background: #f5f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --navy: #101d36;
+  --navy-soft: #1a2a49;
+  --blue: #3867e8;
+  --blue-dark: #2f59ce;
+  --muted: #78859a;
+  --line: #e8ecf3;
+  --surface: #fff;
+  --green: #15966a;
+  --red: #d54d55;
+  --orange: #d58a25;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: #f5f7fb;
+}
+
+body.modal-open { overflow: hidden; }
+
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .58; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, p { margin-top: 0; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+code, pre { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }

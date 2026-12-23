@@ -1,52 +1,57 @@
 {
-  "P01": {
-    "slot_id": "P01",
-    "slot_type": "Car",
-    "status": "occupied"
-  },
-  "P02": {
-    "slot_id": "P02",
-    "slot_type": "Bike",
-    "status": "occupied"
-  },
-  "P03": {
-    "slot_id": "P03",
-    "slot_type": "Car",
-    "status": "occupied"
-  },
-  "P04": {
-    "slot_id": "P04",
-    "slot_type": "Bike",
-    "status": "occupied"
-  },
-  "P05": {
-    "slot_id": "P05",
-    "slot_type": "SUV",
-    "status": "occupied"
-  },
-  "P06": {
-    "slot_id": "P06",
-    "slot_type": "Car",
-    "status": "available"
-  },
-  "P07": {
-    "slot_id": "P07",
-    "slot_type": "Bike",
-    "status": "available"
-  },
-  "P08": {
-    "slot_id": "P08",
-    "slot_type": "SUV",
-    "status": "available"
-  },
-  "P09": {
-    "slot_id": "P09",
-    "slot_type": "Car",
-    "status": "available"
-  },
-  "P10": {
-    "slot_id": "P10",
-    "slot_type": "Bike",
-    "status": "available"
-  }
+    "P01": {
+        "slot_id": "P01",
+        "slot_type": "Car",
+        "status": "occupied"
+    },
+    "P02": {
+        "slot_id": "P02",
+        "slot_type": "Bike",
+        "status": "occupied"
+    },
+    "P03": {
+        "slot_id": "P03",
+        "slot_type": "Car",
+        "status": "occupied"
+    },
+    "P04": {
+        "slot_id": "P04",
+        "slot_type": "Bike",
+        "status": "occupied"
+    },
+    "P05": {
+        "slot_id": "P05",
+        "slot_type": "SUV",
+        "status": "occupied"
+    },
+    "P06": {
+        "slot_id": "P06",
+        "slot_type": "Car",
+        "status": "available"
+    },
+    "P07": {
+        "slot_id": "P07",
+        "slot_type": "Bike",
+        "status": "available"
+    },
+    "P08": {
+        "slot_id": "P08",
+        "slot_type": "SUV",
+        "status": "available"
+    },
+    "P09": {
+        "slot_id": "P09",
+        "slot_type": "Car",
+        "status": "available"
+    },
+    "P10": {
+        "slot_id": "P10",
+        "slot_type": "Bike",
+        "status": "available"
+    },
+    "dsdf": {
+        "slot_id": "dsdf",
+        "slot_type": "Bike",
+        "status": "available"
+    }
 }
